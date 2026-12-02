@@ -437,3 +437,4 @@ The app opens with a sign-in screen. Users and their password hashes (salted PBK
 - Editor: panning / zooming a moving-camera scene now sticks exactly — edit view shows the camera's first keyframe, the view is taken from before the drag starts, and the glide after a drag is included.
 - Every slider now shows its value beside it; click the number to type an exact value.
 - New element: Building collapse 3D (real-size storeys pancake into rubble under a dust cloud, rescue lights, rumble sound).
+- Tutorials updated: 7 new getting-started guides (home dashboard, zoom-to moves, pan in moving scenes, slider values, visual investigation fly-over + example, building collapse), refreshed start / camera / sound / news desk guides, new sections (Visual investigations, Messages, Map poster), new cards (fly-over, CSIS example, building collapse); 627 elements.
