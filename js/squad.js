@@ -160,7 +160,7 @@ export function drawSQ(ctx, L, tm, o, phase) {
 /** full-screen team intro: team-colour background with light rays, the logo (or badge) bursts in, then name and titles */
 function drawLogoIntro(ctx, s, fr, tau, D, A, c1, c2, o) {
   const u = fr.w / 1920, t = clamp(tau, 0, D);
-  const inA = ease(seg(t, 0, 0.45)), outA = 1 - ease(seg(t, D - 0.45, D));
+  const inA = ease(seg(t, 0, 0.45)), outA = 1;   // stays up to the end: the scene change takes it away
   ctx.save(); ctx.globalAlpha *= A * inA * outA;
   ctx.beginPath(); ctx.rect(fr.x, fr.y, fr.w, fr.h); ctx.clip();
   // background: diagonal team-colour gradient

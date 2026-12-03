@@ -440,3 +440,4 @@ The app opens with a sign-in screen. Users and their password hashes (salted PBK
 - Tutorials updated: 7 new getting-started guides (home dashboard, zoom-to moves, pan in moving scenes, slider values, visual investigation fly-over + example, building collapse), refreshed start / camera / sound / news desk guides, new sections (Visual investigations, Messages, Map poster), new cards (fly-over, CSIS example, building collapse); 627 elements.
 - New elements: Fixtures calendar (month grids + dated list, planned dates dashed) and Team squad cards (logo/badge + up to 6 player photo cards), in Titles & TV news.
 - Team squad cards: full-screen logo reveal (team intro) and “📁 Add player photos by file name” (bulk, matched by name).
+- Team intro logo screen stays up until the scene change (no blank map at the end).
