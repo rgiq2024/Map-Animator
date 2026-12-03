@@ -1884,6 +1884,7 @@ export function createEditor() {
     }
     if (kind === 'news') { L.name = NEWS_LOOKS[lk] || 'News'; if (lk === 'breaking' || lk === 'headline') { L.duration = 1; L.hold = 5; } }
     if (b.dataset.preset) { try { Object.assign(L.style, JSON.parse(b.dataset.preset)); } catch { /* */ } if (b.dataset.name) L.name = b.dataset.name; }
+    if (b.dataset.anim) { L.anim = b.dataset.anim; if (b.dataset.anim === 'logo') L.duration = 4; }
     if (kind === 'hudtext') {
       const ts = b.dataset.ts || 'classic';
       L.name = { classic: 'News ticker', red: 'News ticker (red)', navy: 'News ticker (navy)', white: 'News ticker (white)', twoline: 'Headline + ticker', flip: 'Rolling headlines', finance: 'Stock ticker', sports: 'Sports scores', flash: 'Breaking crawl' }[ts] || 'News ticker';
@@ -3455,7 +3456,7 @@ export function createEditor() {
     if (a === 'sarFit') fitSar(L);
     if (a === 'gvAction') {
       btn.disabled = true;
-      try { const { GV_ACTIONS } = await import('./geoviz.js'); const { CS_ACTIONS } = await import('./cartostyle.js'); const { MX_ACTIONS } = await import('./mapfx.js'); const fn = GV_ACTIONS[btn.dataset.fn] || CS_ACTIONS[btn.dataset.fn] || MX_ACTIONS[btn.dataset.fn]; if (fn) { pushUndo(); const msg = await fn(L, { map, toast, scene: scene() }); renderLayerEditor(); commitLayers(); if (['dofDrift', 'mapStill', 'mapMove', 'posterFind', 'viMakeSet', 'viJourney'].includes(btn.dataset.fn)) { save?.(); rebuild?.(); renderScenes?.(); repaint(); } if (msg) toast(msg, 4200); } }
+      try { const { GV_ACTIONS } = await import('./geoviz.js'); const { CS_ACTIONS } = await import('./cartostyle.js'); const { MX_ACTIONS } = await import('./mapfx.js'); const fn = GV_ACTIONS[btn.dataset.fn] || CS_ACTIONS[btn.dataset.fn] || MX_ACTIONS[btn.dataset.fn]; if (fn) { pushUndo(); const msg = await fn(L, { map, toast, scene: scene() }); renderLayerEditor(); commitLayers(); if (['dofDrift', 'mapStill', 'mapMove', 'posterFind', 'viMakeSet', 'viJourney', 'sqPhotos'].includes(btn.dataset.fn)) { save?.(); rebuild?.(); renderScenes?.(); repaint(); } if (msg) toast(msg, 4200); } }
       catch (err) { toast(err.message || 'Request failed', 5000); }
       btn.disabled = false;
     }

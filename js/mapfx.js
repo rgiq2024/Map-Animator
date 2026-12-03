@@ -9,7 +9,7 @@ import { THEMES } from './themes.js';
 import { VI_KINDS, VI_ANIMS, VI_DUR, VI_DEFAULTS, VI_FORMS, VI_SET, VI_ACTIONS, drawVI } from './vinvest.js';
 import { BC_KINDS, BC_ANIMS, BC_DUR, BC_DEFAULTS, BC_FORMS, BC_SET, drawBC, bcSoundEvents } from './collapse.js';
 import { CAL_KINDS, CAL_ANIMS, CAL_DUR, CAL_DEFAULTS, CAL_FORMS, CAL_SET, drawCAL } from './calendar.js';
-import { SQ_KINDS, SQ_ANIMS, SQ_DUR, SQ_DEFAULTS, SQ_FORMS, SQ_SET, drawSQ } from './squad.js';
+import { SQ_KINDS, SQ_ANIMS, SQ_DUR, SQ_DEFAULTS, SQ_FORMS, SQ_SET, SQ_ACTIONS, drawSQ } from './squad.js';
 import { imageFor as msgImage } from './geoimage.js';
 
 
@@ -806,6 +806,7 @@ export function mxSoundEvents(L) {
 }
 /** settings buttons */
 export const MX_ACTIONS = {
+  ...SQ_ACTIONS,
   async dofDrift(L, { map, scene }) {
     const s = L.style, sc = scene; if (!sc) return '';
     const c = map.getCenter(), z = map.getZoom(), fw = map.getContainer().clientWidth || 1280;
