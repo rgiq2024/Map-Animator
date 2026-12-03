@@ -1883,6 +1883,7 @@ export function createEditor() {
       if (lk === 'opener' || lk === 'cinematic') L.style.dim = 0.25;
     }
     if (kind === 'news') { L.name = NEWS_LOOKS[lk] || 'News'; if (lk === 'breaking' || lk === 'headline') { L.duration = 1; L.hold = 5; } }
+    if (b.dataset.preset) { try { Object.assign(L.style, JSON.parse(b.dataset.preset)); } catch { /* */ } if (b.dataset.name) L.name = b.dataset.name; }
     if (kind === 'hudtext') {
       const ts = b.dataset.ts || 'classic';
       L.name = { classic: 'News ticker', red: 'News ticker (red)', navy: 'News ticker (navy)', white: 'News ticker (white)', twoline: 'Headline + ticker', flip: 'Rolling headlines', finance: 'Stock ticker', sports: 'Sports scores', flash: 'Breaking crawl' }[ts] || 'News ticker';

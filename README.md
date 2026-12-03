@@ -438,3 +438,4 @@ The app opens with a sign-in screen. Users and their password hashes (salted PBK
 - Every slider now shows its value beside it; click the number to type an exact value.
 - New element: Building collapse 3D (real-size storeys pancake into rubble under a dust cloud, rescue lights, rumble sound).
 - Tutorials updated: 7 new getting-started guides (home dashboard, zoom-to moves, pan in moving scenes, slider values, visual investigation fly-over + example, building collapse), refreshed start / camera / sound / news desk guides, new sections (Visual investigations, Messages, Map poster), new cards (fly-over, CSIS example, building collapse); 627 elements.
+- New elements: Fixtures calendar (month grids + dated list, planned dates dashed) and Team squad cards (logo/badge + up to 6 player photo cards), in Titles & TV news.
