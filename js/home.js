@@ -9,7 +9,7 @@ import { renderScene } from './renderer.js';
 import { bounds } from './geo.js';
 import { toast, downloadBlob } from './editor.js';
 import { TEMPLATES, thumbSVG, openQuickStart } from './quickstart.js';
-import { cloudAvailable, cloudList, cloudOpen, cloudPush, onCloudStatus, cloudStatus, CLOUD_KEEP } from './cloud.js';
+import { cloudAvailable, cloudList, cloudOpen, cloudPush, onCloudStatus, cloudStatus, cloudError, CLOUD_KEEP } from './cloud.js';
 
 const $ = (s, el = document) => el.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -201,7 +201,8 @@ export function createHome({ open }) {
     const row = $('#cloud-row');
     let items;
     try { items = await cloudList(); } catch (err) {
-      row.innerHTML = `<div class="empty-projects">${/permission|insufficient/i.test(err.message) ? 'Cloud saving is not switched on for this site yet. An administrator needs to turn on Cloud Firestore in the Firebase console and publish the rules from the README.' : `The cloud could not be reached (${esc(err.message)}).`}</div>`;
+      row.innerHTML = `<div class="empty-projects">${esc(cloudError(err))} <button class="btn sm" data-cloud-retry>↻ Try again</button></div>`;
+      $('[data-cloud-retry]', row)?.addEventListener('click', () => renderCloud());
       return;
     }
     items = items || [];

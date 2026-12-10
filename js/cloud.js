@@ -28,7 +28,10 @@ async function cloud() {
       if (!app.firestore) {
         await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js'; s.onload = res; s.onerror = () => rej(new Error('Could not load the cloud library')); document.head.appendChild(s); });
       }
-      return app.firestore();
+      const db = app.firestore();
+      // long polling instead of the streaming channel: works behind proxies, antivirus and ad blockers that cut streams
+      try { db.settings({ experimentalForceLongPolling: true, merge: true }); } catch { /* settings already applied */ }
+      return db;
     })();
     dbP.catch(() => { dbP = null; });
   }
@@ -37,6 +40,15 @@ async function cloud() {
 }
 /** True when cloud saving can work (Firebase sign-in mode with a signed-in user). */
 export async function cloudAvailable() { try { return !!(await firebaseApp()) && !!firebaseUser(); } catch { return false; } }
+
+/** A plain-language reason for a cloud error. */
+export function cloudError(e) {
+  const m = String(e?.message || e);
+  if (/permission|insufficient/i.test(m)) return 'Cloud saving is not allowed yet — publish the Firestore rules (see README)';
+  if (/offline|unavailable|deadline|could not reach/i.test(m)) return 'Cloud not reachable — check that the Firestore database has been created in the Firebase console, and that your network or ad blocker allows firestore.googleapis.com';
+  if (/not.?found|does not exist/i.test(m)) return 'The Firestore database has not been created yet (Firebase console → Firestore Database → Create database)';
+  return m;
+}
 
 // ---------------------------------------------------------------- packing
 async function gzipB64(text) {
@@ -93,7 +105,8 @@ async function pushNow(id, force) {
     return true;
   } catch (e) {
     console.warn('cloud save', e);
-    setStatus('error', /permission|insufficient/i.test(e.message) ? 'Cloud saving is not switched on for this site yet (Firestore rules)' : e.message);
+    setStatus('error', cloudError(e));
+    if (/offline|unavailable|network|deadline/i.test(e.message)) setTimeout(() => cloudSchedule(id), 60000); // try again in a minute
     return false;
   }
 }
