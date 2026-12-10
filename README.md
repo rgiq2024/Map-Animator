@@ -441,3 +441,6 @@ The app opens with a sign-in screen. Users and their password hashes (salted PBK
 - New elements: Fixtures calendar (month grids + dated list, planned dates dashed) and Team squad cards (logo/badge + up to 6 player photo cards), in Titles & TV news.
 - Team squad cards: full-screen logo reveal (team intro) and “📁 Add player photos by file name” (bulk, matched by name).
 - Team intro logo screen stays up until the scene change (no blank map at the end).
+- ☁ Cloud copies: your 5 most recently edited projects are copied to your signed-in account (Cloud Firestore) and listed on the home page, so you can open them on any computer. They upload a few seconds after you stop editing and when you leave the editor; older ones are removed from the cloud (they stay in the browser). Project links (#/p/…) also open from the cloud. One-time setup in the Firebase console: Build → Firestore Database → Create database, then Rules:
+  `rules_version = '2'; service cloud.firestore { match /databases/{db}/documents { match /users/{uid}/{doc=**} { allow read, write: if request.auth != null && request.auth.uid == uid; } } }`
+- Fix: opening a project link that isn't in this browser no longer opens an empty editor.

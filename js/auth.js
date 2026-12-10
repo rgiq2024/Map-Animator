@@ -44,6 +44,10 @@ async function firebase() {
   return fb;
 }
 const fbMode = () => AUTH.mode === 'firebase' && AUTH.firebase;
+/** The Firebase namespace (initialised), or null when the site doesn't sign in with Firebase. Used by the cloud copy. */
+export async function firebaseApp() { if (!fbMode()) return null; await firebase(); return window.firebase; }
+/** The signed-in Firebase user ({ uid, email }), or null. */
+export const firebaseUser = () => (fb && fb.currentUser) || null;
 const allowedEmail = (e) => !AUTH.allowedEmails?.length || AUTH.allowedEmails.map((x) => x.toLowerCase()).includes(String(e).toLowerCase());
 
 // ---------------------------------------------------------------- current user

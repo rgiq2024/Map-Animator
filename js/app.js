@@ -7,6 +7,7 @@ import { createHome } from './home.js';
 import { getProject, newProject, saveProject } from './store.js';
 import { openAutoVideo } from './autostory.js';
 import { openNewsDesk, initDailyCard } from './newsdesk.js';
+import { cloudOpen, cloudFlush } from './cloud.js';
 
 const $ = (s) => document.querySelector(s);
 let pendingOpts = {};
@@ -23,8 +24,10 @@ const home = createHome({
 async function route() {
   const m = location.hash.match(/^#\/p\/([\w-]+)/);
   if (m) {
-    const p = await getProject(m[1]);
-    if (!p) { toast('That project is not in this browser'); location.hash = '#/'; return; }
+    let p = await getProject(m[1]);
+    // not in this browser: try the cloud copies (the last 5 projects of this account)
+    if (!p) { try { await cloudOpen(m[1]); p = await getProject(m[1]); } catch { /* not in the cloud either */ } }
+    if (!p) { toast('That project is not in this browser or in your cloud copies'); location.hash = '#/'; return; }
     home.hide();
     $('#editor').hidden = false;
     document.title = `${p.name} — GIS One Map Animator`;
@@ -32,7 +35,7 @@ async function route() {
     pendingOpts = {};
     await editor.open(p, opts);
   } else {
-    if (!$('#editor').hidden) editor.close();
+    if (!$('#editor').hidden) { editor.close(); setTimeout(cloudFlush, 300); }
     $('#editor').hidden = true;
     home.show();
   }

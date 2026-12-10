@@ -30,7 +30,7 @@ async function tx(mode, fn, store = STORE) {
     const t = d.transaction(store, mode);
     const s = t.objectStore(store);
     const r = fn(s);
-    t.oncomplete = () => resolve(r?.result ?? r);
+    t.oncomplete = () => resolve(typeof IDBRequest !== 'undefined' && r instanceof IDBRequest ? r.result : r);
     t.onerror = () => reject(t.error);
   });
 }
@@ -48,6 +48,15 @@ export async function getProject(id) {
 }
 export async function saveProject(p) {
   p.updatedAt = Date.now();
+  const copy = JSON.parse(JSON.stringify(p));
+  const d = await db();
+  if (!d) mem.set(p.id, copy);
+  else await tx('readwrite', (s) => s.put(copy));
+  // the cloud copy (js/cloud.js) listens for this and uploads once editing pauses
+  try { window.dispatchEvent(new CustomEvent('ma:saved', { detail: p.id })); } catch { /* not in a browser */ }
+}
+/** Store a project exactly as given (no new time stamp, no cloud upload) — used when it comes down from the cloud. */
+export async function putProjectRaw(p) {
   const copy = JSON.parse(JSON.stringify(p));
   const d = await db();
   if (!d) { mem.set(p.id, copy); return; }

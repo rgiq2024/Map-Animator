@@ -9,6 +9,7 @@ import { renderScene } from './renderer.js';
 import { bounds } from './geo.js';
 import { toast, downloadBlob } from './editor.js';
 import { TEMPLATES, thumbSVG, openQuickStart } from './quickstart.js';
+import { cloudAvailable, cloudList, cloudOpen, cloudPush, onCloudStatus, cloudStatus, CLOUD_KEEP } from './cloud.js';
 
 const $ = (s, el = document) => el.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -191,6 +192,56 @@ export function createHome({ open }) {
       open(p.id);
     };
   }
+  // ---------------- cloud copies (last 5 projects, any computer)
+  let cloudIds = new Set();
+  async function renderCloud() {
+    const sec = $('#cloud-section');
+    if (!(await cloudAvailable())) { sec.hidden = true; return; }
+    sec.hidden = false;
+    const row = $('#cloud-row');
+    let items;
+    try { items = await cloudList(); } catch (err) {
+      row.innerHTML = `<div class="empty-projects">${/permission|insufficient/i.test(err.message) ? 'Cloud saving is not switched on for this site yet. An administrator needs to turn on Cloud Firestore in the Firebase console and publish the rules from the README.' : `The cloud could not be reached (${esc(err.message)}).`}</div>`;
+      return;
+    }
+    items = items || [];
+    const local = new Map((await listProjects()).map((p) => [p.id, p]));
+    cloudIds = new Set(items.map((x) => x.id));
+    $('#cloud-note').textContent = items.length ? `${items.length} of ${CLOUD_KEEP} · open them on any computer after signing in` : 'Open them on any computer after signing in';
+    if (!items.length) {
+      // first visit: send this browser's newest projects up
+      const top = [...local.values()].sort((a, b) => b.updatedAt - a.updatedAt).slice(0, CLOUD_KEEP);
+      row.innerHTML = top.length ? `<div class="empty-projects">Nothing in the cloud yet. <button class="btn sm primary" id="cloud-upload">☁ Copy my ${top.length} newest project${top.length === 1 ? '' : 's'} to the cloud</button></div>` : '<div class="empty-projects">Your 5 most recently edited projects are copied here automatically.</div>';
+      $('#cloud-upload', row)?.addEventListener('click', async (e) => { e.target.disabled = true; e.target.textContent = 'Copying…'; for (const p of top) await cloudPush(p.id, { force: true }); renderCloud(); });
+      return;
+    }
+    row.innerHTML = items.map((c) => {
+      const lp = local.get(c.id);
+      const st = !lp ? ['get', 'In the cloud · open to download'] : +lp.updatedAt > +c.updatedAt + 1000 ? ['newer', 'Newer on this computer · uploading'] : +lp.updatedAt < +c.updatedAt - 1000 ? ['get', 'Newer in the cloud · open to update'] : ['same', 'Same on this computer'];
+      return `<div class="cloud-card st-${st[0]}" data-cid="${esc(c.id)}">
+        <div class="cc-thumb">${c.thumb ? `<img src="${c.thumb}" alt="" loading="lazy">` : '<span>☁</span>'}</div>
+        <div class="cc-body"><h3 title="${esc(c.name)}">${esc(c.name)}</h3><p>${+c.scenes || 0} scene${+c.scenes === 1 ? '' : 's'} · edited ${ago(c.updatedAt)} · ${c.bytes >= 1e6 ? `${(c.bytes / 1e6).toFixed(c.bytes > 1e7 ? 0 : 1)} MB` : `${Math.max(1, Math.round(c.bytes / 1e3))} KB`}</p><p class="cc-st">${st[1]}</p></div>
+      </div>`;
+    }).join('');
+    for (const c of items) { const lp = local.get(c.id); if (lp && +lp.updatedAt > +c.updatedAt + 1000) cloudPush(c.id).then(() => {}).catch(() => {}); }
+    row.onclick = async (e) => {
+      const card = e.target.closest('.cloud-card');
+      if (!card || card.classList.contains('busy')) return;
+      card.classList.add('busy');
+      $('.cc-st', card).textContent = 'Downloading…';
+      try { const id = await cloudOpen(card.dataset.cid); open(id); } catch (err) { toast(err.message, 5000); $('.cc-st', card).textContent = 'Could not open'; } finally { card.classList.remove('busy'); }
+    };
+  }
+  const stateEl = $('#cloud-state');
+  onCloudStatus((s) => {
+    if (!stateEl) return;
+    stateEl.className = `cloud-state s-${s.state}`;
+    stateEl.textContent = s.state === 'saving' ? `☁ Saving “${s.msg}”…` : s.state === 'saved' ? `☁ Saved “${s.msg}”` : s.state === 'error' ? `☁ ${s.msg}` : '';
+    if (s.state === 'saved' && !$('#home').hidden) renderCloud();
+  });
+  $('#cloud-refresh').addEventListener('click', () => renderCloud());
+  window.addEventListener('auth:ready', () => { if (!$('#home').hidden) renderCloud().catch(() => {}); });
+
   $('#proj-chips').addEventListener('click', (e) => { const b = e.target.closest('[data-cat]'); if (!b) return; projFilter = b.dataset.cat; renderProjects(); });
   $('#proj-search').addEventListener('input', () => renderProjects());
   $('#proj-sort').addEventListener('change', () => renderProjects());
@@ -369,7 +420,7 @@ export function createHome({ open }) {
   function stopDemo() { running = false; cancelAnimationFrame(raf); }
 
   return {
-    show() { $('#home').hidden = false; renderProjects(); startDemo(); document.title = 'GIS One Map Animator — animated map videos'; },
+    show() { $('#home').hidden = false; renderProjects(); renderCloud().catch((e) => console.warn('cloud', e)); startDemo(); document.title = 'GIS One Map Animator — animated map videos'; },
     hide() { $('#home').hidden = true; stopDemo(); },
   };
 }
