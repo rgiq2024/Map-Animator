@@ -1,0 +1,144 @@
+{
+ "ok": true,
+ "v": {
+  "vinascue": [
+   [
+    "ESSAP - Planta de Viñas Cué, Asunción, Distrito Capital, Región Oriental, Paraguay / Parag",
+    -57.5770678,
+    -25.2329749,
+    "landuse",
+    "industrial"
+   ]
+  ],
+  "molas": [
+   [
+    "Avenida Mariscal Francisco Solano López, San Cristóbal, Asunción, Distrito Capital, Región",
+    -57.5759905,
+    -25.295751,
+    "highway",
+    "trunk"
+   ],
+   [
+    "Avenida Mariscal Francisco Solano López, Mariscal Estigarribia, Asunción, Distrito Capital",
+    -57.576056,
+    -25.2958297,
+    "highway",
+    "trunk"
+   ],
+   [
+    "Avenida Mariscal Francisco Solano López, Santa María, Asunción, Distrito Capital, Región O",
+    -57.5519992,
+    -25.3080053,
+    "highway",
+    "trunk"
+   ]
+  ],
+  "molaslopez": [
+   [
+    "Molas López, Avenida Aviadores del Chaco, Las Lomas, Asunción, Distrito Capital, Región Or",
+    -57.5632358,
+    -25.2830328,
+    "highway",
+    "bus_stop"
+   ]
+  ],
+  "sanantonio": [
+   [
+    "San Antonio, Central, Región Oriental, Paraguay / Paraguái",
+    -57.5758258,
+    -25.411516,
+    "boundary",
+    "administrative"
+   ],
+   [
+    "San Antonio, San Lorenzo, Central, Región Oriental, 111422, Paraguay / Paraguái",
+    -57.5125283,
+    -25.3535375,
+    "place",
+    "neighbourhood"
+   ],
+   [
+    "San António, Fernando de la Mora, Central, Región Oriental, 110304, Paraguay / Paraguái",
+    -57.5406262,
+    -25.3097309,
+    "boundary",
+    "administrative"
+   ]
+  ],
+  "luque": [
+   [
+    "Luque, Central, Región Oriental, Paraguay / Paraguái",
+    -57.4926928,
+    -25.2665417,
+    "boundary",
+    "administrative"
+   ]
+  ],
+  "caacupe": [
+   [
+    "Caacupé, Cordillera, Región Oriental, 030103, Paraguay / Paraguái",
+    -57.140477,
+    -25.3856888,
+    "place",
+    "town"
+   ],
+   [
+    "Caacupé, Yegros, Caazapá, Región Oriental, Paraguay / Paraguái",
+    -56.4054239,
+    -26.4583631,
+    "place",
+    "neighbourhood"
+   ],
+   [
+    "Caacupé, Cecilio Báez, Caaguazú, Región Oriental, Paraguay / Paraguái",
+    -56.2474363,
+    -25.0743068,
+    "place",
+    "neighbourhood"
+   ]
+  ],
+  "airport": [
+   [
+    "Aeropuerto Internacional Silvio Pettirossi, Pitiantuta, Primer Barrio, Luque, Central, Reg",
+    -57.5156388,
+    -25.2355931,
+    "aeroway",
+    "aerodrome"
+   ],
+   [
+    "Aeropuerto Internacional Silvio Pettirossi, Rotonda Aeropuerto, Zárate Isla, Luque, Centra",
+    -57.5141541,
+    -25.2416606,
+    "aeroway",
+    "terminal"
+   ]
+  ],
+  "villahayes": [
+   [
+    "Villa Hayes, Presidente Hayes, Región Occidental, Paraguay / Paraguái",
+    -57.5246478,
+    -25.0928654,
+    "boundary",
+    "administrative"
+   ]
+  ],
+  "lambare": [
+   [
+    "Lambaré, Central, Región Oriental, Paraguay / Paraguái",
+    -57.6261456,
+    -25.3455354,
+    "boundary",
+    "administrative"
+   ]
+  ],
+  "asuncion": [
+   [
+    "Asunción, Distrito Capital, Región Oriental, 001013, Paraguay / Paraguái",
+    -57.6343814,
+    -25.2800459,
+    "place",
+    "city"
+   ]
+  ]
+ }
+}
