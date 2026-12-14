@@ -42,7 +42,7 @@ for (const c of cases) {
     continue;
   }
   const r = await pg.evaluate(async (c) => {
-    const SW = await import('./js/sitewatch.js'); const PC = await import('./js/pcsat.js'); window.__renders = await PC.pcRenders('sentinel-1-rtc').catch((e) => String(e));
+    await import('./js/fx.js'); const SW = await import('./js/sitewatch.js'); const PC = await import('./js/pcsat.js'); window.__renders = await PC.pcRenders('sentinel-1-rtc').catch((e) => String(e));
     const t0 = Date.now(); const st = [];
     try {
       const res = await SW.fetchSitePasses({ ...c, onStatus: (s) => st.push(s) });
