@@ -32,7 +32,7 @@ const index = existsSync(idxPath) ? JSON.parse(readFileSync(idxPath, 'utf8')) : 
 
 const b = await chromium.launch();
 const ctx = await b.newContext({ viewport: { width: 1200, height: 800 } });
-await ctx.route('**/js/auth.js*', (r) => r.fulfill({ body: "document.documentElement.classList.remove('auth-locked');export const currentUser=()=>null;", contentType: 'application/javascript' }));
+await ctx.route('**/js/auth.js*', (r) => r.fulfill({ body: "document.documentElement.classList.remove('auth-locked');export const currentUser=()=>null;export const firebaseApp=async()=>null;export const firebaseUser=()=>null;export const signOut=()=>{};", contentType: 'application/javascript' }));
 const list = WATCH.filter((s) => !only.length || only.includes(s.id));
 let k = 0;
 async function worker() {

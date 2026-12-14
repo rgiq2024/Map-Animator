@@ -5,7 +5,7 @@ mkdirSync('e2e', { recursive: true });
 const b = await chromium.launch();
 const pg = await (await b.newContext({ viewport: { width: 1400, height: 900 } })).newPage();
 const logs = []; pg.on('console', (m) => logs.push(`${m.type()}: ${m.text()}`)); pg.on('pageerror', (e) => logs.push(`ERR ${e.message}`));
-await pg.route('**/js/auth.js*', (r) => r.fulfill({ body: "document.documentElement.classList.remove('auth-locked');export const currentUser=()=>null;", contentType: 'application/javascript' }));
+await pg.route('**/js/auth.js*', (r) => r.fulfill({ body: "document.documentElement.classList.remove('auth-locked');export const currentUser=()=>null;export const firebaseApp=async()=>null;export const firebaseUser=()=>null;export const signOut=()=>{};", contentType: 'application/javascript' }));
 await pg.goto('http://localhost:8811/index.html'); await pg.waitForTimeout(2500);
 const cases = JSON.parse(process.env.CASES || '[]');
 const out = [];
@@ -42,7 +42,7 @@ for (const c of cases) {
     continue;
   }
   const r = await pg.evaluate(async (c) => {
-    await import('./js/fx.js'); const SW = await import('./js/sitewatch.js'); const PC = await import('./js/pcsat.js'); window.__renders = await PC.pcRenders('sentinel-1-rtc').catch((e) => String(e));
+    const SW = await import('./js/sitewatch.js'); const PC = await import('./js/pcsat.js'); window.__renders = await PC.pcRenders('sentinel-1-rtc').catch((e) => String(e));
     const t0 = Date.now(); const st = [];
     try {
       const res = await SW.fetchSitePasses({ ...c, onStatus: (s) => st.push(s) });
