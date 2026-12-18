@@ -1,0 +1,50 @@
+{
+ "ok": true,
+ "v": {
+  "chin3": [],
+  "chin": [],
+  "kulti": [
+   [
+    "Kulti, Asansol, Asansol Kulti Township, Paschim Bardhaman, West Bengal, 713343, India",
+    86.8396711,
+    23.7302149,
+    "place",
+    "suburb"
+   ]
+  ],
+  "asansol": [
+   [
+    "Asansol, Asansol Kulti Township, Paschim Bardhaman, West Bengal, India",
+    86.9745586,
+    23.686864,
+    "landuse",
+    "residential"
+   ]
+  ],
+  "sodepur": [
+   [
+    "Kulti - Sodepur Ramkrishna Sarani Road, Kulti, Sitarampur, Asansol Kulti Township, Paschim",
+    86.8549309,
+    23.7120808,
+    "highway",
+    "unclassified"
+   ]
+  ],
+  "kolkata": [
+   [
+    "Kolkata, Greater Kolkata, Kolkata, West Bengal, India",
+    88.3638953,
+    22.5726459,
+    "boundary",
+    "administrative"
+   ],
+   [
+    "Kolkata, West Bengal, India",
+    88.3633146,
+    22.5354262,
+    "boundary",
+    "administrative"
+   ]
+  ]
+ }
+}
