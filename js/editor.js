@@ -1497,7 +1497,7 @@ export function createEditor() {
     $('#layer-count-tab').textContent = ls.length;
     $('#layer-list').innerHTML = ls.length ? ls.map((L) => `
       <li data-id="${L.id}" class="${L.id === selLayer ? 'active' : ''} ${L.hidden ? 'off' : ''}">
-        <span class="ki">${L.kind === 'point' && L.style.marker === 'emoji' ? L.style.emoji : LAYER_KINDS[L.kind].icon}</span>
+        <span class="ki">${L.kind === 'point' && L.style.marker === 'emoji' ? L.style.emoji : (LAYER_KINDS[L.kind]?.icon || '❔')}</span>
         <span class="nm">${esc(L.kind === 'caption' || L.kind === 'label' ? (L.style.text || L.name) : L.name)}</span>
         <small>${(+L.start).toFixed(1)}s</small>
         <button class="mini" data-eye title="${L.hidden ? 'Show' : 'Hide'}">${L.hidden ? '◌' : '◉'}</button>
@@ -5525,6 +5525,11 @@ export function createEditor() {
       if (!map) initMap();
       project = p;
       project.scenes.forEach(migrateScene);
+      // a project made with a newer version of the app: say so, instead of silently not drawing what this version doesn't know
+      {
+        const unknown = [...new Set(project.scenes.flatMap((sc) => (sc.layers || []).map((l) => l.kind)).filter((k) => k && !LAYER_KINDS[k]))];
+        if (unknown.length) setTimeout(() => toast(`This project uses elements this copy of the app doesn't have yet (${unknown.join(', ')}). Reload the page with Ctrl+Shift+R (Cmd+Shift+R on a Mac) to get the latest version.`, 12000), 600);
+      }
       // zoom-to-location scenes made before the smooth flight: rebuild the camera as one continuous move
       for (const sc of project.scenes) if (sc.briefZoom && sc.camera?.mode === 'keyframes' && (sc.camera.keys || []).length <= 5 && sc.layers?.some((l) => l.kind === 'briefing' && l.style?.layout === 'zoom')) { const ks = sc.camera.keys; applyZoom(sc, typeof sc.briefZoom === 'object' ? {} : { sec: +ks.at(-1).t || 8, end: +(ks.at(-2) || ks.at(-1)).view.zoomRef || 13, tilt: +ks.at(-1).view.pitch || 0, rotate: +ks.at(-1).view.bearing || 0 }); }
       // zoom scenes from before the steady 2D zoom: switch them to the flat map (the globe judders when it dives in) —
