@@ -445,3 +445,4 @@ The app opens with a sign-in screen. Users and their password hashes (salted PBK
   `rules_version = '2'; service cloud.firestore { match /databases/{db}/documents { match /users/{uid}/{doc=**} { allow read, write: if request.auth != null && request.auth.uid == uid; } } }`
 - Fix: opening a project link that isn't in this browser no longer opens an empty editor.
 - Cloud copies: works behind proxies / antivirus / ad blockers (long polling), clear message when Firestore is not reachable or not created yet, automatic retry.
+- ⛏ New element: Underground mine 3D (mine3d) — an x-ray cutaway under the map with rock layers, the coal seam, the incline, blast zone and gas, trapped miners and the rescuers' progress (Imagery & remote sensing).

@@ -8,6 +8,7 @@ import { zoomRefFor } from './scene.js';
 import { THEMES } from './themes.js';
 import { VI_KINDS, VI_ANIMS, VI_DUR, VI_DEFAULTS, VI_FORMS, VI_SET, VI_ACTIONS, drawVI } from './vinvest.js';
 import { BC_KINDS, BC_ANIMS, BC_DUR, BC_DEFAULTS, BC_FORMS, BC_SET, drawBC, bcSoundEvents } from './collapse.js';
+import { MN_KINDS, MN_ANIMS, MN_DUR, MN_DEFAULTS, MN_FORMS, MN_SET, drawMN, mnSoundEvents } from './mine3d.js';
 import { CAL_KINDS, CAL_ANIMS, CAL_DUR, CAL_DEFAULTS, CAL_FORMS, CAL_SET, drawCAL } from './calendar.js';
 import { SQ_KINDS, SQ_ANIMS, SQ_DUR, SQ_DEFAULTS, SQ_FORMS, SQ_SET, SQ_ACTIONS, drawSQ } from './squad.js';
 import { imageFor as msgImage } from './geoimage.js';
@@ -53,6 +54,7 @@ export const MX_DEFAULTS = {
 const DUR = { msgchat: 8, mapposter: 4, shipsink: 12, layerswipe: 8, dofblur: 10, inkreveal: 5, flickerzones: 4, softlabel: 1.6 };
 Object.assign(MX_KINDS, VI_KINDS); Object.assign(MX_ANIMS, VI_ANIMS); Object.assign(DUR, VI_DUR); Object.assign(MX_DEFAULTS, VI_DEFAULTS);
 Object.assign(MX_KINDS, BC_KINDS); Object.assign(MX_ANIMS, BC_ANIMS); Object.assign(DUR, BC_DUR); Object.assign(MX_DEFAULTS, BC_DEFAULTS);
+Object.assign(MX_KINDS, MN_KINDS); Object.assign(MX_ANIMS, MN_ANIMS); Object.assign(DUR, MN_DUR); Object.assign(MX_DEFAULTS, MN_DEFAULTS);
 Object.assign(MX_KINDS, CAL_KINDS); Object.assign(MX_ANIMS, CAL_ANIMS); Object.assign(DUR, CAL_DUR); Object.assign(MX_DEFAULTS, CAL_DEFAULTS);
 Object.assign(MX_KINDS, SQ_KINDS); Object.assign(MX_ANIMS, SQ_ANIMS); Object.assign(DUR, SQ_DUR); Object.assign(MX_DEFAULTS, SQ_DEFAULTS);
 export const MX_LAYER_DEFAULTS = Object.fromEntries(Object.keys(MX_KINDS).map((k) => [k, { anim: Object.keys(MX_ANIMS[k])[0], duration: DUR[k], style: MX_DEFAULTS[k] }]));
@@ -149,9 +151,9 @@ export const MX_FORMS = {
   ],
   softlabel: [['style.text', 'Text', 'text'], ['style.size', 'Size', 'range', [0.4, 4, 0.05]], ['style.color', 'Colour', 'color'], ['style.weight', 'Weight', 'select', { 300: 'Light', 500: 'Medium', 700: 'Bold' }], ['style.shadow', 'Soft shadow', 'range', [0, 1, 0.01]], ['style.dot', 'Dot at the place', 'switch'], ...SND],
 };
-Object.assign(MX_FORMS, VI_FORMS); Object.assign(MX_FORMS, BC_FORMS); Object.assign(MX_FORMS, CAL_FORMS); Object.assign(MX_FORMS, SQ_FORMS);
+Object.assign(MX_FORMS, VI_FORMS); Object.assign(MX_FORMS, BC_FORMS); Object.assign(MX_FORMS, MN_FORMS); Object.assign(MX_FORMS, CAL_FORMS); Object.assign(MX_FORMS, SQ_FORMS);
 export const MX_SET = new Set(Object.keys(MX_KINDS));
-export const mxPhases = (k) => (k === 'inkreveal' || k === 'flickerzones' ? ['below'] : k === 'bcollapse' ? ['above'] : ['captions']);
+export const mxPhases = (k) => (k === 'inkreveal' || k === 'flickerzones' ? ['below'] : k === 'bcollapse' || k === 'mine3d' ? ['above'] : ['captions']);
 
 // ---------------------------------------------------------------- messages (chat bubbles / notifications)
 const MSG_LOOKS = {
@@ -779,6 +781,7 @@ function drawSoft(ctx, L, tm, o) {
 export function drawMapFx(ctx, L, tm, o, phase) {
   if (VI_SET.has(L.kind)) return drawVI(ctx, L, tm, o, phase);
   if (BC_SET.has(L.kind)) return drawBC(ctx, L, tm, o, phase);
+  if (MN_SET.has(L.kind)) return drawMN(ctx, L, tm, o, phase);
   if (CAL_SET.has(L.kind)) return drawCAL(ctx, L, tm, o, phase);
   if (SQ_SET.has(L.kind)) return drawSQ(ctx, L, tm, o, phase);
   if (!o.frame) return;
@@ -794,6 +797,7 @@ export function drawMapFx(ctx, L, tm, o, phase) {
 }
 export function mxSoundEvents(L) {
   if (BC_SET.has(L.kind)) return bcSoundEvents(L);
+  if (MN_SET.has(L.kind)) return mnSoundEvents(L);
   if (L.kind === 'msgchat') { const st = L.style || {}; if (st.sound === false) return []; const v = st.soundVol ?? 0.7; return msgTimes(L).map((m) => ({ t: m.at, type: m.mine ? 'msgsend' : 'msgrecv', p: { vol: v } })); }
   if (L.kind === 'shipsink') { const st = L.style || {}; if (st.sound === false) return []; const t0 = +L.start || 0, D = Math.max(1, +L.duration || 12), v = st.soundVol ?? 0.7; return [{ t: t0, type: 'storm', p: { dur: D + (+L.hold || 0), vol: v * 0.7 } }, { t: t0 + D * 0.05, type: 'horn', p: { vol: v } }, { t: t0 + D * 0.15, type: 'horn', p: { vol: v * 0.8 } }]; }
   const s = L.style || {}; if (s.sound === false) return [];
