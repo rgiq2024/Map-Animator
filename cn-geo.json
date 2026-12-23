@@ -1,0 +1,122 @@
+{
+ "ok": true,
+ "v": {
+  "renjiawan": [],
+  "pingtouchuan": [
+   [
+    "Pingtouchuan Town, Huining County, Baiyin Prefecture, Gansu, China",
+    105.3274334,
+    35.8742633,
+    "administrative"
+   ]
+  ],
+  "laojunpo": [
+   [
+    "Laojunpo Town, Huining County, Baiyin Prefecture, Gansu, China",
+    105.4238658,
+    35.7471053,
+    "administrative"
+   ]
+  ],
+  "huining": [
+   [
+    "Huining County, Baiyin Prefecture, Gansu, 730400, China",
+    105.0906157,
+    35.8861213,
+    "administrative"
+   ],
+   [
+    "Huining, Huining County, Baiyin Prefecture, Gansu, 730400, China",
+    105.0526393,
+    35.6947328,
+    "city"
+   ]
+  ],
+  "xiji": [
+   [
+    "Xiji County, Guyuan City, Ningxia, China",
+    105.7417568,
+    35.9652832,
+    "administrative"
+   ]
+  ],
+  "jingning": [
+   [
+    "Jingning County, Pingliang Prefecture, Gansu, China",
+    105.6925951,
+    35.415916,
+    "administrative"
+   ],
+   [
+    "Jingning, 城市社区管理委员会, Jingning County, Pingliang Prefecture, Gansu, China",
+    105.7296303,
+    35.5222664,
+    "city"
+   ]
+  ],
+  "dingxi": [
+   [
+    "Dingxi Prefecture, Gansu, China",
+    104.59362,
+    35.1773165,
+    "administrative"
+   ],
+   [
+    "Dingxi, Zhonghua Road Subdistrict, Anding District, Dingxi Prefecture, Gansu, 74",
+    104.6228839,
+    35.5809881,
+    "city"
+   ]
+  ],
+  "lanzhou": [
+   [
+    "Lanzhou Prefecture, Gansu, China",
+    103.632326,
+    36.285862,
+    "administrative"
+   ],
+   [
+    "Lanzhou, Chengguan District, Chengguan, Lanzhou Prefecture, Gansu, 730000, China",
+    103.8394984,
+    36.0526223,
+    "city"
+   ]
+  ],
+  "haiyuan": [
+   [
+    "Haiyuan County, Zhongwei City, Ningxia, China",
+    105.8441415,
+    36.5535729,
+    "administrative"
+   ],
+   [
+    "Haiyuan, Haiyuan County, Zhongwei City, Ningxia, China",
+    105.6433556,
+    36.5614784,
+    "city"
+   ]
+  ],
+  "jishishan": [
+   [
+    "Jishishan Bonan, Dongxiang and Salar Autonomous County, Linxia Hui Autonomous Pr",
+    102.89428,
+    35.710099,
+    "administrative"
+   ],
+   [
+    "Jishishan, Jishishan Bonan, Dongxiang and Salar Autonomous County, Linxia Hui Au",
+    102.8767792,
+    35.709678,
+    "city"
+   ]
+  ],
+  "qinglong": [
+   [
+    "宁县长庆桥工业集中区管理委员会, Qinglan Expressway, 泾城社区, 长庆桥村, Changqingqiao, Ning County, Qin",
+    107.7443708,
+    35.3317481,
+    "government"
+   ]
+  ]
+ }
+}
