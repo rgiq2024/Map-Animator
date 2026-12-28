@@ -448,3 +448,4 @@ The app opens with a sign-in screen. Users and their password hashes (salted PBK
 - ⛏ New element: Underground mine 3D (mine3d) — an x-ray cutaway under the map with rock layers, the coal seam, the incline, blast zone and gas, trapped miners and the rescuers' progress (Imagery & remote sensing).
 - The editor now warns when a project uses elements the loaded copy of the app doesn't know (reload to update), instead of silently not drawing them.
 - 📳 New element: Earthquake 3D (quake3d) — a cutaway block under the epicentre with the focus at depth, a slipping fault and seismic waves spreading across the map (Imagery & remote sensing).
+- ⛰ New element: Landslide 3D (slide3d) — a rain-soaked hillside gives way and mud buries the houses at its foot (Imagery & remote sensing).
