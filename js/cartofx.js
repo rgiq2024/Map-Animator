@@ -173,6 +173,20 @@ function demTile(z, x, y) {
   }
   return t;
 }
+/** Elevation (m) at a point from the Terrarium DEM at zoom z, bilinear; null until its tile has loaded (the load
+ *  is started, tracked for export and triggers a repaint). `map` lets a caller outside this module get the repaint. */
+export function demAt(ll, z = 13, map = null) {
+  if (map) lastMap = map;
+  const n = 2 ** z, [mx, my] = merc(ll), fx = mx * n * 256 - 0.5, fy = my * n * 256 - 0.5;
+  const x0 = Math.floor(fx), y0 = Math.floor(fy), tx = fx - x0, ty = fy - y0;
+  const px = (X, Y) => {
+    const tX = Math.floor(X / 256), tY = Math.floor(Y / 256), t = demTile(z, ((tX % n) + n) % n, clamp(tY, 0, n - 1));
+    return t.data ? t.data[(Y - tY * 256) * 256 + (X - tX * 256)] : null;
+  };
+  const a = px(x0, y0), b = px(x0 + 1, y0), c = px(x0, y0 + 1), d = px(x0 + 1, y0 + 1);
+  if (a == null || b == null || c == null || d == null) return null;
+  return (a * (1 - tx) + b * tx) * (1 - ty) + (c * (1 - tx) + d * tx) * ty;
+}
 const profiles = new Map();
 /** { d: [m], e: [m], total, gain, loss, ready } for a line, sampled at n points. */
 function profileOf(cs, n = 160) {
