@@ -450,3 +450,4 @@ The app opens with a sign-in screen. Users and their password hashes (salted PBK
 - 📳 New element: Earthquake 3D (quake3d) — a cutaway block under the epicentre with the focus at depth, a slipping fault and seismic waves spreading across the map (Imagery & remote sensing).
 - ⛰ New element: Landslide 3D (slide3d) — a rain-soaked hillside gives way and mud buries the houses at its foot (Imagery & remote sensing).
 - ⛰ Landslide 3D: new Real terrain mode — the ground is built from Terrarium elevation data at true height and the slide runs down the steepest real slope (e.g. avalanches).
+- 🌋 New element: Volcano 3D (volcano3d) — crater with lava fountains at real heights, lava floor, drifting plume and tephra (Imagery & remote sensing).

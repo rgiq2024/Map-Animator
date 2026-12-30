@@ -11,6 +11,7 @@ import { BC_KINDS, BC_ANIMS, BC_DUR, BC_DEFAULTS, BC_FORMS, BC_SET, drawBC, bcSo
 import { MN_KINDS, MN_ANIMS, MN_DUR, MN_DEFAULTS, MN_FORMS, MN_SET, drawMN, mnSoundEvents } from './mine3d.js';
 import { QK_KINDS, QK_ANIMS, QK_DUR, QK_DEFAULTS, QK_FORMS, QK_SET, drawQK, qkSoundEvents } from './quake3d.js';
 import { SL_KINDS, SL_ANIMS, SL_DUR, SL_DEFAULTS, SL_FORMS, SL_SET, drawSL, slSoundEvents } from './slide3d.js';
+import { VO_KINDS, VO_ANIMS, VO_DUR, VO_DEFAULTS, VO_FORMS, VO_SET, drawVO, voSoundEvents } from './volcano3d.js';
 import { CAL_KINDS, CAL_ANIMS, CAL_DUR, CAL_DEFAULTS, CAL_FORMS, CAL_SET, drawCAL } from './calendar.js';
 import { SQ_KINDS, SQ_ANIMS, SQ_DUR, SQ_DEFAULTS, SQ_FORMS, SQ_SET, SQ_ACTIONS, drawSQ } from './squad.js';
 import { imageFor as msgImage } from './geoimage.js';
@@ -59,6 +60,7 @@ Object.assign(MX_KINDS, BC_KINDS); Object.assign(MX_ANIMS, BC_ANIMS); Object.ass
 Object.assign(MX_KINDS, MN_KINDS); Object.assign(MX_ANIMS, MN_ANIMS); Object.assign(DUR, MN_DUR); Object.assign(MX_DEFAULTS, MN_DEFAULTS);
 Object.assign(MX_KINDS, QK_KINDS); Object.assign(MX_ANIMS, QK_ANIMS); Object.assign(DUR, QK_DUR); Object.assign(MX_DEFAULTS, QK_DEFAULTS);
 Object.assign(MX_KINDS, SL_KINDS); Object.assign(MX_ANIMS, SL_ANIMS); Object.assign(DUR, SL_DUR); Object.assign(MX_DEFAULTS, SL_DEFAULTS);
+Object.assign(MX_KINDS, VO_KINDS); Object.assign(MX_ANIMS, VO_ANIMS); Object.assign(DUR, VO_DUR); Object.assign(MX_DEFAULTS, VO_DEFAULTS);
 Object.assign(MX_KINDS, CAL_KINDS); Object.assign(MX_ANIMS, CAL_ANIMS); Object.assign(DUR, CAL_DUR); Object.assign(MX_DEFAULTS, CAL_DEFAULTS);
 Object.assign(MX_KINDS, SQ_KINDS); Object.assign(MX_ANIMS, SQ_ANIMS); Object.assign(DUR, SQ_DUR); Object.assign(MX_DEFAULTS, SQ_DEFAULTS);
 export const MX_LAYER_DEFAULTS = Object.fromEntries(Object.keys(MX_KINDS).map((k) => [k, { anim: Object.keys(MX_ANIMS[k])[0], duration: DUR[k], style: MX_DEFAULTS[k] }]));
@@ -155,9 +157,9 @@ export const MX_FORMS = {
   ],
   softlabel: [['style.text', 'Text', 'text'], ['style.size', 'Size', 'range', [0.4, 4, 0.05]], ['style.color', 'Colour', 'color'], ['style.weight', 'Weight', 'select', { 300: 'Light', 500: 'Medium', 700: 'Bold' }], ['style.shadow', 'Soft shadow', 'range', [0, 1, 0.01]], ['style.dot', 'Dot at the place', 'switch'], ...SND],
 };
-Object.assign(MX_FORMS, VI_FORMS); Object.assign(MX_FORMS, BC_FORMS); Object.assign(MX_FORMS, MN_FORMS); Object.assign(MX_FORMS, QK_FORMS); Object.assign(MX_FORMS, SL_FORMS); Object.assign(MX_FORMS, CAL_FORMS); Object.assign(MX_FORMS, SQ_FORMS);
+Object.assign(MX_FORMS, VI_FORMS); Object.assign(MX_FORMS, BC_FORMS); Object.assign(MX_FORMS, MN_FORMS); Object.assign(MX_FORMS, QK_FORMS); Object.assign(MX_FORMS, SL_FORMS); Object.assign(MX_FORMS, VO_FORMS); Object.assign(MX_FORMS, CAL_FORMS); Object.assign(MX_FORMS, SQ_FORMS);
 export const MX_SET = new Set(Object.keys(MX_KINDS));
-export const mxPhases = (k) => (k === 'inkreveal' || k === 'flickerzones' ? ['below'] : k === 'bcollapse' || k === 'mine3d' || k === 'quake3d' || k === 'slide3d' ? ['above'] : ['captions']);
+export const mxPhases = (k) => (k === 'inkreveal' || k === 'flickerzones' ? ['below'] : k === 'bcollapse' || k === 'mine3d' || k === 'quake3d' || k === 'slide3d' || k === 'volcano3d' ? ['above'] : ['captions']);
 
 // ---------------------------------------------------------------- messages (chat bubbles / notifications)
 const MSG_LOOKS = {
@@ -788,6 +790,7 @@ export function drawMapFx(ctx, L, tm, o, phase) {
   if (MN_SET.has(L.kind)) return drawMN(ctx, L, tm, o, phase);
   if (QK_SET.has(L.kind)) return drawQK(ctx, L, tm, o, phase);
   if (SL_SET.has(L.kind)) return drawSL(ctx, L, tm, o, phase);
+  if (VO_SET.has(L.kind)) return drawVO(ctx, L, tm, o, phase);
   if (CAL_SET.has(L.kind)) return drawCAL(ctx, L, tm, o, phase);
   if (SQ_SET.has(L.kind)) return drawSQ(ctx, L, tm, o, phase);
   if (!o.frame) return;
@@ -806,6 +809,7 @@ export function mxSoundEvents(L) {
   if (MN_SET.has(L.kind)) return mnSoundEvents(L);
   if (QK_SET.has(L.kind)) return qkSoundEvents(L);
   if (SL_SET.has(L.kind)) return slSoundEvents(L);
+  if (VO_SET.has(L.kind)) return voSoundEvents(L);
   if (L.kind === 'msgchat') { const st = L.style || {}; if (st.sound === false) return []; const v = st.soundVol ?? 0.7; return msgTimes(L).map((m) => ({ t: m.at, type: m.mine ? 'msgsend' : 'msgrecv', p: { vol: v } })); }
   if (L.kind === 'shipsink') { const st = L.style || {}; if (st.sound === false) return []; const t0 = +L.start || 0, D = Math.max(1, +L.duration || 12), v = st.soundVol ?? 0.7; return [{ t: t0, type: 'storm', p: { dur: D + (+L.hold || 0), vol: v * 0.7 } }, { t: t0 + D * 0.05, type: 'horn', p: { vol: v } }, { t: t0 + D * 0.15, type: 'horn', p: { vol: v * 0.8 } }]; }
   const s = L.style || {}; if (s.sound === false) return [];
